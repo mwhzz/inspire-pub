@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>শূন্যের ওজন (ডেমো) | ইন্সপায়ার পাবলিশিং</title>
+  <meta name="description" content="ডেমো landing page: গণিতের বই।">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3efdd">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/anek-light-bn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero.webp" as="image">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/order.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body data-book="demo-gonit">
+<p class="demo-note">ডেমো পেজ। বই, লেখা ও দাম কাল্পনিক, অর্ডার কোথাও যাবে না।</p>
+<header class="bar">
+  <a class="logo" href="../"><span class="sr">ইন্সপায়ার পাবলিশিং, হোম পেজ</span></a>
+  <a class="btn btn--thin" href="#order" data-order-cta>অর্ডার করুন</a>
+</header>
+
+<main>
+  <section class="hero">
+    <img src="img/hero.webp" width="1500" height="1412" fetchpriority="high" alt="‘শূন্যের ওজন’ বইয়ের হালকা বেগুনি মলাট, মাঝে একটি বড় শূন্য যার নিচের দিকটা ভারী।">
+    <div>
+      <h1>শূন্যের <br>ওজন</h1>
+      <p>সংখ্যা নিয়ে একটি বই।</p>
+    </div>
+  </section>
+
+  <section class="number" aria-label="সংখ্যা বেছে নিন">
+    <div class="pick" role="group" aria-label="সংখ্যা">
+      <button type="button" data-n="1" aria-pressed="false">১</button><button type="button" data-n="2" aria-pressed="false">২</button><button type="button" data-n="3" aria-pressed="false">৩</button><button type="button" data-n="4" aria-pressed="false">৪</button><button type="button" data-n="5" aria-pressed="false">৫</button><button type="button" data-n="6" aria-pressed="false">৬</button><button type="button" data-n="7" aria-pressed="false">৭</button><button type="button" data-n="8" aria-pressed="false">৮</button><button type="button" data-n="9" aria-pressed="true">৯</button>
+    </div>
+    <div class="show">
+      <span class="digit" aria-hidden="true">৯</span>
+      <p class="fact" aria-live="polite">৯-এর নামতার যেকোনো উত্তরের অঙ্কগুলো যোগ করতে থাকুন, শেষে ৯-ই আসবে।</p>
+    </div>
+  </section>
+
+  <section class="buy" id="order" aria-labelledby="order-title">
+    <div class="buy__book"><img src="img/flat.webp" width="1200" height="1029" loading="lazy" alt="শোয়ানো অবস্থায় বইটি।"></div>
+    <div class="buy__form">
+      <h2 id="order-title">কয় কপি নেবেন?</h2>
+      <p class="price" data-price hidden></p>
+      <dl class="facts" data-facts hidden></dl>
+      <div class="order" data-order></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="../"><span class="sr">ইন্সপায়ার পাবলিশিং, হোম পেজ</span></a>
+  <a class="link" href="../">প্রকাশনীর সব বই</a>
+</footer>
+
+<a class="dock btn" href="#order" data-order-cta>অর্ডার করুন</a>
+
+<script type="module" src="page.js"></script>
+</body>
+</html>

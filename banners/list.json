@@ -1,0 +1,20 @@
+---
+# GitHub Pages fills this in on every push. Do not edit by hand.
+---
+{%- assign types = ".jpg .jpeg .png .webp .avif .gif" | split: " " -%}
+{%- assign n = 0 -%}{%- assign m = 0 -%}
+{"banners":[
+{%- for f in site.static_files -%}
+{%- assign ext = f.extname | downcase -%}
+{%- if f.path contains "/banners/" and types contains ext -%}
+{%- if n > 0 -%},{%- endif -%}{{ f.path | jsonify }}{%- assign n = n | plus: 1 -%}
+{%- endif -%}
+{%- endfor -%}
+],"books":[
+{%- for f in site.static_files -%}
+{%- if f.name == "book.json" -%}
+{%- assign parts = f.path | split: "/" -%}
+{%- if m > 0 -%},{%- endif -%}{{ parts[1] | jsonify }}{%- assign m = m | plus: 1 -%}
+{%- endif -%}
+{%- endfor -%}
+]}

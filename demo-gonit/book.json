@@ -1,0 +1,18 @@
+{
+  "demo": true,
+  "title": "শূন্যের ওজন",
+  "author": "",
+  "price": 280,
+  "details": {},
+  "delivery": [
+    {
+      "label": "ঢাকার ভেতরে",
+      "amount": 60
+    },
+    {
+      "label": "ঢাকার বাইরে",
+      "amount": 120
+    }
+  ],
+  "pixelId": ""
+}

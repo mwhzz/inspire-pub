@@ -1,4 +1,5 @@
-// Runs on every book landing page: reads book.json, starts tracking, runs the order form.
+// Runs on every book landing page: reads book.json, starts tracking, builds and runs the order form.
+// A page only needs <body data-book="folder-name"> and an empty <div class="order" data-order>.
 import { createTracker, newId } from './tracking.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -27,13 +28,54 @@ export function contactLinks(site, message = '') {
   });
 }
 
+const FORM = `
+<p class="closed" data-order-closed>অর্ডার নেওয়া এখনো শুরু হয়নি। শুরু হলে এই জায়গাতেই অর্ডার ফর্ম পাবেন।</p>
+<form data-order-form novalidate hidden>
+  <div class="field">
+    <label for="name">নাম</label>
+    <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-error" required>
+    <p class="error" id="name-error" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for="phone">মোবাইল নম্বর</label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="০১…" aria-describedby="phone-error" required>
+    <p class="error" id="phone-error" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for="address">ঠিকানা</label>
+    <textarea id="address" name="address" rows="2" autocomplete="street-address" maxlength="300" placeholder="গ্রাম/মহল্লা, থানা, জেলা" aria-describedby="address-error" required></textarea>
+    <p class="error" id="address-error" role="alert"></p>
+  </div>
+  <input class="sr" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <fieldset class="areas" data-areas hidden><legend>ডেলিভারি</legend></fieldset>
+  <div class="sum">
+    <div class="stepper" role="group" aria-label="কত কপি">
+      <button type="button" data-step="-1" aria-label="এক কপি কমান">−</button>
+      <output data-qty aria-live="polite">১</output>
+      <button type="button" data-step="1" aria-label="এক কপি বাড়ান">+</button>
+      <input type="hidden" name="qty" value="1">
+    </div>
+    <p>মোট <strong data-total></strong></p>
+  </div>
+  <button class="submit" type="submit">অর্ডার করুন</button>
+  <p class="error" data-status role="alert"></p>
+  <p class="fine">নাম, নম্বর ও ঠিকানা অর্ডার পৌঁছে দিতে লাগবে। বিজ্ঞাপনের ফল মাপতে নাম ও নম্বরের সাংকেতিক রূপ (hash) Meta-কে পাঠানো হয়।</p>
+</form>
+<div class="done" data-order-done tabindex="-1" hidden>
+  <p><strong>অর্ডার পেয়েছি, ধন্যবাদ।</strong></p>
+  <p>অর্ডার নম্বর: <b data-order-code></b></p>
+</div>
+<p class="contact" data-contact hidden></p>`;
+
 export async function startLanding() {
+  $('[data-order]').insertAdjacentHTML('beforeend', FORM);
   const slug = document.body.dataset.book;
   const json = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const [book, site] = await Promise.all([json('book.json'), json('../assets/site.json')]);
+  const [book, site] = await Promise.all([json('book.json'), json(new URL('../site.json', import.meta.url))]);
   const endpoint = (site.endpoint || '').replace(/\/+$/, '');
   const price = Number(book.price) || 0;
-  const demo = new URLSearchParams(location.search).has('demo'); // shows the form without sending anything
+  // demo pages and ?demo show the working form but never send anything anywhere
+  const demo = book.demo === true || new URLSearchParams(location.search).has('demo');
   const open = Boolean(endpoint && price) || demo;
 
   const tracker = createTracker({ slug: demo ? '' : slug, pixelId: demo ? '' : book.pixelId, endpoint });

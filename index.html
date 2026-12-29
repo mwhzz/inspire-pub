@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ইন্সপায়ার পাবলিশিং | Inspire Publishing</title>
   <meta name="description" content="ইন্সপায়ার পাবলিশিং একটি নতুন বাংলা প্রকাশনী। প্রথম বই: বস্তু জগতের অন্তরালে।">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fdfdfc">
   <link rel="canonical" href="https://mwhzz.github.io/inspire-pub/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ইন্সপায়ার পাবলিশিং">
-  <meta property="og:description" content="প্রতিটি বইয়ের একটি নিজস্ব ঘর। প্রথম বই: বস্তু জগতের অন্তরালে।">
+  <meta property="og:description" content="আমরা একটি একটি করে বই করি। প্রথম বই: বস্তু জগতের অন্তরালে।">
   <meta property="og:url" content="https://mwhzz.github.io/inspire-pub/">
   <meta property="og:image" content="https://mwhzz.github.io/inspire-pub/assets/img/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/anek-display-bn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-serif-bn.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="preload" href="assets/site.json" as="fetch" crossorigin>
+  <link rel="preload" href="banners/list.json" as="fetch" crossorigin>
+  <noscript><style>.hero { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -31,46 +34,51 @@
 </header>
 
 <main>
-  <!-- The shelf is the logo's frame, repeated. Each book stands in one square. -->
-  <section class="shelf" id="books">
-    <div class="cell cell--mark" aria-hidden="true">
-      <svg viewBox="49 28 29 72"><path d="M49 28H78V40H71V88H78V100H49V88H56V40H49Z"/></svg>
-    </div>
-
-    <div class="cell cell--say">
-      <h1>প্রতিটি বইয়ের একটি নিজস্ব ঘর।</h1>
-    </div>
-
-    <!-- one book = one <a class="cell cell--book">. Copy this block for the next book. -->
-    <a class="cell cell--book" href="bostu-jogoter-ontorale/" style="--ground:#4d130d;--ink:#fbeeda">
-      <span class="book" aria-hidden="true">
-        <img class="book__front" src="bostu-jogoter-ontorale/img/front.webp" width="1020" height="1700" alt="">
-        <img class="book__spine" src="bostu-jogoter-ontorale/img/spine.webp" width="170" height="1000" alt="">
-      </span>
-      <span class="cell__label">বস্তু জগতের অন্তরালে</span>
-    </a>
-
-    <div class="cell cell--empty"></div>
-    <div class="cell cell--next"><p>এই ঘরটি পরের বইয়ের জন্য।</p></div>
-    <div class="cell cell--empty cell--last"></div>
+  <section class="say">
+    <h1>আমরা একটি একটি করে বই করি।</h1>
+    <p>প্রথম বই <a class="link" href="bostu-jogoter-ontorale/">বস্তু জগতের অন্তরালে</a></p>
   </section>
 
-  <section class="room">
-    <picture>
-      <source media="(max-aspect-ratio: 9/10)" srcset="bostu-jogoter-ontorale/img/poster-tall.webp">
-      <img src="bostu-jogoter-ontorale/img/poster-wide.webp" width="1600" height="900" loading="lazy" alt="কালো পাথরের সিঁড়িতে দাঁড়ানো লাল মলাটের বই ‘বস্তু জগতের অন্তরালে’।">
-    </picture>
-    <div class="room__text">
-      <h2>আমাদের প্রথম বই এই ঘরে।</h2>
-      <a class="btn" href="bostu-jogoter-ontorale/">ঘরে ঢুকুন</a>
+  <!-- Two formats, chosen by "hero" in assets/site.json: "multiple" (a row of squares) or "single" (one wide banner at a time).
+       The pictures come from banners/multiple/ and banners/single/. -->
+  <div class="hero" data-hero>
+    <section class="multi" aria-label="ব্যানার" data-count="3">
+      <div class="slot" data-slot></div>
+      <div class="slot" data-slot></div>
+      <div class="slot" data-slot></div>
+    </section>
+
+    <section class="single" aria-roledescription="carousel" aria-label="ব্যানার" hidden>
+      <div class="view"></div>
+      <div class="turns">
+        <i aria-hidden="true"></i>
+        <p data-count-now></p>
+        <div>
+          <button type="button" data-prev aria-label="আগের ব্যানার"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+          <button type="button" data-pause aria-label="ব্যানার বদলানো থামান"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 5v14M15 5v14"/><path class="i-play" d="M8 4.5l11 7.5-11 7.5z"/></svg></button>
+          <button type="button" data-next aria-label="পরের ব্যানার"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="books" id="books" aria-label="বই">
+    <div class="first">
+      <a class="first__pic" href="bostu-jogoter-ontorale/" tabindex="-1" aria-hidden="true"><img src="bostu-jogoter-ontorale/img/open.webp" width="1600" height="1440" loading="lazy" alt=""></a>
+      <div>
+        <h2><span class="sr">বস্তু জগতের অন্তরালে</span></h2>
+        <p>ইন্সপায়ার পাবলিশিংয়ের প্রথম বই।</p>
+        <a class="btn btn--thin" href="bostu-jogoter-ontorale/">বইটি দেখুন</a>
+      </div>
     </div>
+    <!-- every other folder that has a book.json shows up here by itself, using its img/hero.webp -->
+    <div class="row" data-row hidden></div>
   </section>
 
   <section class="about" id="about">
     <h2>একটি বই দিয়ে শুরু।</h2>
     <div>
-      <p>ইন্সপায়ার পাবলিশিং একটি নতুন প্রকাশনী। আমরা প্রতিটি বইয়ের জন্য আলাদা একটি পাতা বানাই, সেই বইয়ের রঙে, সেই বইয়ের মেজাজে।</p>
-      <p>তাকে এখনো অনেক ঘর ফাঁকা।</p>
+      <p>ইন্সপায়ার পাবলিশিং একটি নতুন বাংলা প্রকাশনী। প্রতিটি বইয়ের জন্য আমরা আলাদা একটি পাতা বানাই, সেই বইয়ের রঙে, সেই বইয়ের মেজাজে।</p>
       <p class="contact" data-contact hidden></p>
     </div>
   </section>
@@ -81,11 +89,6 @@
   <p>© ২০২৬ ইন্সপায়ার পাবলিশিং</p>
 </footer>
 
-<script type="module">
-  import { contactLinks } from './assets/js/landing.js';
-  const site = await fetch('assets/site.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
-  const links = contactLinks(site), box = document.querySelector('[data-contact]');
-  box.append(...links); box.hidden = !links.length;
-</script>
+<script type="module" src="assets/js/home.js"></script>
 </body>
 </html>

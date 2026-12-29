@@ -1,0 +1,7 @@
+# GitHub Pages reads this. It is only here so that banners/list.json is rebuilt on every push.
+title: Inspire Publishing
+exclude:
+  - README.md
+  - banners/single/README.md
+  - banners/multiple/README.md
+  - worker

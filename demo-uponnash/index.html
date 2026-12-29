@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>রাত তিনটার ট্রেন (ডেমো) | ইন্সপায়ার পাবলিশিং</title>
+  <meta name="description" content="ডেমো landing page: উপন্যাস।">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#cfd8e3">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/tiro-bn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero.webp" as="image">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/order.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body data-book="demo-uponnash">
+<p class="demo-note">ডেমো পেজ। বই, লেখা ও দাম কাল্পনিক, অর্ডার কোথাও যাবে না।</p>
+<header class="bar">
+  <a class="logo" href="../"><span class="sr">ইন্সপায়ার পাবলিশিং, হোম পেজ</span></a>
+  <a class="btn btn--thin" href="#order" data-order-cta>অর্ডার করুন</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1><span>রাত <br>তিনটার</span> <span>ট্রেন</span></h1>
+    <img src="img/hero.webp" width="1500" height="1250" fetchpriority="high" alt="‘রাত তিনটার ট্রেন’ উপন্যাস: গাঢ় নীল মলাটে একটি আলো জ্বলা জানালা।">
+    <p>একটি উপন্যাস</p>
+  </section>
+
+  <ol class="story" aria-label="গল্পের শুরু">
+    <li><b>৩টা</b><p>রাত তিনটায় এই স্টেশনে কোনো ট্রেন থামার কথা না।</p></li>
+    <li><b>৩টা ০১</b><p>তবু আজ থামল। দরজা খুলল একটাই।</p></li>
+    <li><b>৩টা ০২</b><p>নামল একজন। তার হাতে আমার হারানো ছাতা।</p></li>
+    <li><b>৩টা ০৩</b><p>ছাতাটা তখনো ভেজা।</p></li>
+  </ol>
+
+  <section class="buy" id="order" aria-labelledby="order-title">
+    <div class="buy__book"><img src="img/pair.webp" width="1200" height="1040" loading="lazy" alt="একটির ওপর আরেকটি রাখা দুই কপি বই।"></div>
+    <div class="buy__form">
+      <h2 id="order-title">আপনার কপিটি নিন</h2>
+      <p class="price" data-price hidden></p>
+      <dl class="facts" data-facts hidden></dl>
+      <div class="order" data-order></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="../"><span class="sr">ইন্সপায়ার পাবলিশিং, হোম পেজ</span></a>
+  <a class="link" href="../">প্রকাশনীর সব বই</a>
+</footer>
+
+<a class="dock btn" href="#order" data-order-cta>অর্ডার করুন</a>
+
+<script type="module" src="page.js"></script>
+</body>
+</html>

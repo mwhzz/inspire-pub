@@ -1,0 +1,18 @@
+{
+  "demo": true,
+  "title": "বাঘ মামার সাইকেল",
+  "author": "",
+  "price": 220,
+  "details": {},
+  "delivery": [
+    {
+      "label": "ঢাকার ভেতরে",
+      "amount": 60
+    },
+    {
+      "label": "ঢাকার বাইরে",
+      "amount": 120
+    }
+  ],
+  "pixelId": ""
+}

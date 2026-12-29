@@ -2,15 +2,30 @@
 
 Live: https://mwhzz.github.io/inspire-pub/
 
-কোনো build লাগে না। file বদলে push করলেই site বদলে যায়।
+File বদলে push করলে (বা GitHub-এ সরাসরি upload করলে) ১-২ মিনিটে site বদলে যায়।
 
 | কোথায় | কী |
 |---|---|
-| `index.html` | Home page, বইয়ের তাক |
+| `index.html` | Home page |
+| `banners/` | Home page-এর ব্যানার, ছবি ফেললেই চলে আসে |
 | `bostu-jogoter-ontorale/` | প্রথম বইয়ের landing page |
 | `bostu-jogoter-ontorale/book.json` | ওই বইয়ের লেখক, দাম, ডেলিভারি, Pixel ID |
-| `assets/site.json` | সব page-এর জন্য: order server-এর ঠিকানা, WhatsApp, ফোন, email, Facebook |
+| `demo-uponnash/`, `demo-shishu/`, `demo-gonit/` | ডেমো landing page: উপন্যাস, শিশুদের বই, গণিত |
+| `assets/site.json` | সব page-এর জন্য: hero-র ফরম্যাট, order server-এর ঠিকানা, WhatsApp, ফোন, email, Facebook |
 | `worker/` | CAPI ও order server (Cloudflare Worker) |
+
+## Home page-এর ব্যানার
+
+দুটো ফরম্যাট আছে। কোনটা চলবে তা `assets/site.json`-এর `"hero"`-তে লিখুন:
+
+| `"hero"` | কী দেখায় | ছবি কোথায় দেবেন |
+|---|---|---|
+| `"multiple"` | পাশাপাশি তিনটা চৌকো ব্যানার, বেশি দিলে পালা করে বদলায় | [`banners/multiple/`](banners/multiple/) |
+| `"single"` | চওড়া একটা ব্যানার, এলোমেলো ক্রমে একটার পর একটা | [`banners/single/`](banners/single/) |
+
+ছবির সাইজ, নাম আর upload-এর link প্রতিটা folder-এর ভেতরে লেখা আছে।
+
+বদলানোর আগে দেখে নিতে ঠিকানার শেষে লিখুন: `?hero=single` বা `?hero=multiple`। ডেমো ব্যানার দিয়ে ভরা অবস্থায় দেখতে: `?demo` বা `?demo&hero=single`। ডেমোগুলো সাধারণ দর্শক দেখবে না।
 
 ## দাম, লেখক, যোগাযোগ
 
@@ -57,13 +72,13 @@ CAPI-র access token গোপন জিনিস, আর এই repo সবা
 
 ## নতুন বই যোগ করা
 
-1. নতুন folder বানান, নাম ছোট হাতের ইংরেজিতে, যেমন `notun-boi/`। ভেতরে `index.html` ও `book.json` থাকবে। Page-এর চেহারা বই অনুযায়ী আলাদা হবে।
-2. `<body data-book="notun-boi">` লিখুন, আর order form ও `data-...` অংশগুলো প্রথম বইয়ের page থেকে নিন। Tracking ও order নিজে থেকেই চলবে (`assets/js/landing.js`)।
+1. যে page-টা বইয়ের সাথে মানায় (ডেমোগুলোর একটা বা প্রথম বইয়েরটা) সেই folder copy করে নতুন নাম দিন, ছোট হাতের ইংরেজিতে, যেমন `notun-boi/`।
+2. `index.html`-এ `data-book="notun-boi"` লিখুন, লেখা ও ছবি বদলান। ডেমো থেকে নিলে `demo-note` লাইন, `noindex` লাইন আর শিরোনামের "(ডেমো)" মুছুন, আর `book.json` থেকে `"demo": true` মুছুন। এটা থাকলে order ও Pixel বন্ধ থাকে।
 3. ওই বইয়ের token: `npx wrangler secret put CAPI_TOKEN_NOTUN_BOI`
-4. Home page-এ `cell--book` block-টা copy করে একটা ফাঁকা ঘরে বসান।
+4. বইয়ের ছবি `img/hero.webp` নামে রাখুন (পেছনটা স্বচ্ছ হলে ভালো)। Home page-এ বইটি নিজে থেকেই চলে আসবে, এই ছবি আর `book.json`-এর নাম ও দাম নিয়ে।
 
 ## Domain বদলালে
 
 `worker/wrangler.toml`-এর `SITE_URL` ও `ALLOWED_ORIGINS`, আর HTML-এর `canonical` ও `og:` ঠিকানা বদলে `npx wrangler deploy` চালান।
 
-Font: Anek Bangla, Tiro Bangla (SIL OFL)। 3D: three.js (MIT)।
+Font: Noto Serif Bengali, Anek Bangla, Tiro Bangla, Baloo Da 2 (SIL OFL)।
