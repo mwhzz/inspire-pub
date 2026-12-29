@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ইন্সপায়ার পাবলিশিং | Inspire Publishing</title>
+  <meta name="description" content="ইন্সপায়ার পাবলিশিং একটি নতুন বাংলা প্রকাশনী। প্রথম বই: বস্তু জগতের অন্তরালে।">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://mwhzz.github.io/inspire-pub/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ইন্সপায়ার পাবলিশিং">
+  <meta property="og:description" content="প্রতিটি বইয়ের একটি নিজস্ব ঘর। প্রথম বই: বস্তু জগতের অন্তরালে।">
+  <meta property="og:url" content="https://mwhzz.github.io/inspire-pub/">
+  <meta property="og:image" content="https://mwhzz.github.io/inspire-pub/assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anek-display-bn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="./"><span class="sr">ইন্সপায়ার পাবলিশিং</span></a>
+  <nav aria-label="প্রধান মেনু">
+    <a href="#books">বই</a>
+    <a href="#about">প্রকাশনী</a>
+  </nav>
+</header>
+
+<main>
+  <!-- The shelf is the logo's frame, repeated. Each book stands in one square. -->
+  <section class="shelf" id="books">
+    <div class="cell cell--mark" aria-hidden="true">
+      <svg viewBox="49 28 29 72"><path d="M49 28H78V40H71V88H78V100H49V88H56V40H49Z"/></svg>
+    </div>
+
+    <div class="cell cell--say">
+      <h1>প্রতিটি বইয়ের একটি নিজস্ব ঘর।</h1>
+    </div>
+
+    <!-- one book = one <a class="cell cell--book">. Copy this block for the next book. -->
+    <a class="cell cell--book" href="bostu-jogoter-ontorale/" style="--ground:#4d130d;--ink:#fbeeda">
+      <span class="book" aria-hidden="true">
+        <img class="book__front" src="bostu-jogoter-ontorale/img/front.webp" width="1020" height="1700" alt="">
+        <img class="book__spine" src="bostu-jogoter-ontorale/img/spine.webp" width="170" height="1000" alt="">
+      </span>
+      <span class="cell__label">বস্তু জগতের অন্তরালে</span>
+    </a>
+
+    <div class="cell cell--empty"></div>
+    <div class="cell cell--next"><p>এই ঘরটি পরের বইয়ের জন্য।</p></div>
+    <div class="cell cell--empty cell--last"></div>
+  </section>
+
+  <section class="room">
+    <picture>
+      <source media="(max-aspect-ratio: 9/10)" srcset="bostu-jogoter-ontorale/img/poster-tall.webp">
+      <img src="bostu-jogoter-ontorale/img/poster-wide.webp" width="1600" height="900" loading="lazy" alt="কালো পাথরের সিঁড়িতে দাঁড়ানো লাল মলাটের বই ‘বস্তু জগতের অন্তরালে’।">
+    </picture>
+    <div class="room__text">
+      <h2>আমাদের প্রথম বই এই ঘরে।</h2>
+      <a class="btn" href="bostu-jogoter-ontorale/">ঘরে ঢুকুন</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>একটি বই দিয়ে শুরু।</h2>
+    <div>
+      <p>ইন্সপায়ার পাবলিশিং একটি নতুন প্রকাশনী। আমরা প্রতিটি বইয়ের জন্য আলাদা একটি পাতা বানাই, সেই বইয়ের রঙে, সেই বইয়ের মেজাজে।</p>
+      <p>তাকে এখনো অনেক ঘর ফাঁকা।</p>
+      <p class="contact" data-contact hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="logo" role="img" aria-label="Inspire Publishing"></span>
+  <p>© ২০২৬ ইন্সপায়ার পাবলিশিং</p>
+</footer>
+
+<script type="module">
+  import { contactLinks } from './assets/js/landing.js';
+  const site = await fetch('assets/site.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
+  const links = contactLinks(site), box = document.querySelector('[data-contact]');
+  box.append(...links); box.hidden = !links.length;
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>বস্তু জগতের অন্তরালে | ইন্সপায়ার পাবলিশিং</title>
+  <meta name="description" content="বস্তু জগতের অন্তরালে: ইন্সপায়ার পাবলিশিংয়ের প্রথম বই।">
+  <meta name="theme-color" content="#0b0c0f">
+  <link rel="canonical" href="https://mwhzz.github.io/inspire-pub/bostu-jogoter-ontorale/">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="বস্তু জগতের অন্তরালে">
+  <meta property="og:description" content="ইন্সপায়ার পাবলিশিংয়ের প্রথম বই।">
+  <meta property="og:url" content="https://mwhzz.github.io/inspire-pub/bostu-jogoter-ontorale/">
+  <meta property="og:image" content="https://mwhzz.github.io/inspire-pub/bostu-jogoter-ontorale/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/anek-text-bn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/poster-tall.webp" as="image" media="(max-aspect-ratio: 9/10)">
+  <link rel="preload" href="img/poster-wide.webp" as="image" media="(min-aspect-ratio: 9/10)">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="page.css">
+  <script>
+    // decide before first paint whether the scroll-driven scene runs, so nothing jumps later
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('live');
+  </script>
+</head>
+<body data-book="bostu-jogoter-ontorale">
+
+<header class="bar">
+  <a class="logo" href="../"><span class="sr">ইন্সপায়ার পাবলিশিং, হোম পেজ</span></a>
+  <a class="btn btn--small" href="#order" data-order-cta>অর্ডার করুন</a>
+</header>
+
+<main>
+  <section class="stage" aria-label="বস্তু জগতের অন্তরালে">
+    <div class="pin">
+      <picture>
+        <source media="(max-aspect-ratio: 9/10)" srcset="img/poster-tall.webp">
+        <img class="poster" src="img/poster-wide.webp" width="1600" height="900" alt="কালো পাথরের সিঁড়িতে দাঁড়ানো লাল মলাটের বই, পেছনের দেয়ালে আলো পড়ে জ্যামিতিক নকশা ফুটে উঠেছে।">
+      </picture>
+      <canvas class="scene" aria-hidden="true"></canvas>
+
+      <div class="beat hero on" data-from="0" data-to=".13">
+        <h1 class="ink ink--full"><span class="sr">বস্তু জগতের অন্তরালে</span></h1>
+        <p class="lead">আলো ফেলুন। আড়ালে কী আছে, দেখুন।</p>
+        <p class="actions">
+          <a class="btn" href="#order" data-order-cta>অর্ডার করুন</a>
+          <span class="price" data-price hidden></span>
+        </p>
+      </div>
+
+      <div class="beat word" data-from=".2" data-to=".38">
+        <h2 class="ink ink--1"><span class="sr">বস্তু</span></h2>
+        <p>যা ছোঁয়া যায়, মাপা যায়, চোখে দেখা যায়।</p>
+      </div>
+      <div class="beat word" data-from=".44" data-to=".61">
+        <h2 class="ink ink--2"><span class="sr">জগতের</span></h2>
+        <p>জগৎ মানে যা চলে। শব্দটির সংস্কৃত মূলেই আছে চলার কথা।</p>
+      </div>
+      <div class="beat word" data-from=".67" data-to=".82">
+        <h2 class="ink ink--3"><span class="sr">অন্তরালে</span></h2>
+        <p>আড়ালে। চোখ যেখানে থেমে যায়, তার ওপাশে।</p>
+      </div>
+      <div class="beat opened" data-from=".91" data-to="2">
+        <h2>বাকিটা বইয়ের ভেতরে।</h2>
+        <p class="actions"><a class="btn" href="#order" data-order-cta>অর্ডার করুন</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cover" id="order" aria-labelledby="order-title">
+    <div class="panel">
+      <div class="about">
+        <div class="ink ink--full" role="img" aria-label="বস্তু জগতের অন্তরালে"></div>
+        <p class="price price--big" data-price hidden></p>
+        <dl class="facts" data-facts hidden></dl>
+      </div>
+
+      <div class="order">
+        <h2 id="order-title">বইটি ঘরে আনুন</h2>
+
+        <div data-order-closed>
+          <p>অর্ডার নেওয়া এখনো শুরু হয়নি। শুরু হলে এই জায়গাতেই অর্ডার ফর্ম পাবেন।</p>
+        </div>
+
+        <form data-order-form novalidate hidden>
+          <div class="field">
+            <label for="name">নাম</label>
+            <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-error" required>
+            <p class="error" id="name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="phone">মোবাইল নম্বর</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="০১…" aria-describedby="phone-error" required>
+            <p class="error" id="phone-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="address">ঠিকানা</label>
+            <textarea id="address" name="address" rows="2" autocomplete="street-address" maxlength="300" placeholder="গ্রাম/মহল্লা, থানা, জেলা" aria-describedby="address-error" required></textarea>
+            <p class="error" id="address-error" role="alert"></p>
+          </div>
+          <input class="sr" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset class="areas" data-areas hidden><legend>ডেলিভারি</legend></fieldset>
+          <div class="sum">
+            <div class="stepper" role="group" aria-label="কত কপি">
+              <button type="button" data-step="-1" aria-label="এক কপি কমান">−</button>
+              <output data-qty aria-live="polite">১</output>
+              <button type="button" data-step="1" aria-label="এক কপি বাড়ান">+</button>
+              <input type="hidden" name="qty" value="1">
+            </div>
+            <p>মোট <strong data-total></strong></p>
+          </div>
+          <button class="btn btn--red" type="submit">অর্ডার করুন</button>
+          <p class="error" data-status role="alert"></p>
+          <p class="fine">নাম, নম্বর ও ঠিকানা অর্ডার পৌঁছে দিতে লাগবে। বিজ্ঞাপনের ফল মাপতে নাম ও নম্বরের সাংকেতিক রূপ (hash) Meta-কে পাঠানো হয়।</p>
+        </form>
+
+        <div class="done" data-order-done tabindex="-1" hidden>
+          <p><strong>অর্ডার পেয়েছি, ধন্যবাদ।</strong></p>
+          <p>অর্ডার নম্বর: <b data-order-code></b></p>
+        </div>
+
+        <p class="contact" data-contact hidden></p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <a class="logo" href="../"><span class="sr">ইন্সপায়ার পাবলিশিং, হোম পেজ</span></a>
+      <a href="../">প্রকাশনীর সব বই</a>
+    </footer>
+  </section>
+</main>
+
+<a class="dock btn" href="#order" data-order-cta>অর্ডার করুন</a>
+
+<script type="module" src="page.js"></script>
+</body>
+</html>

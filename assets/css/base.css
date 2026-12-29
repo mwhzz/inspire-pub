@@ -1,0 +1,30 @@
+/* Shared by every page: fonts, reset, logo, focus. Page looks live in their own files. */
+@font-face { font-family: "Anek Display"; src: url(../fonts/anek-display-bn.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Anek"; src: url(../fonts/anek-text-bn.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC; }
+@font-face { font-family: "Anek"; src: url(../fonts/anek-text-la.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: "Tiro Bangla"; src: url(../fonts/tiro-bn.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --display: "Anek Display", "Anek", "Noto Sans Bengali", sans-serif;
+  --text: "Anek", "Noto Sans Bengali", sans-serif;
+  --read: "Tiro Bangla", "Anek", "Noto Serif Bengali", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; font: 400 1.0625rem/1.65 var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.logo { display: block; width: 8.25rem; }
+.logo svg { width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

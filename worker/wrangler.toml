@@ -1,0 +1,16 @@
+name = "inspire-orders"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# where the site lives, no slash at the end
+SITE_URL = "https://mwhzz.github.io/inspire-pub"
+# which sites may send events and orders, separated by commas
+ALLOWED_ORIGINS = "https://mwhzz.github.io"
+GRAPH_VERSION = "v27.0"
+
+# Secrets never go in this file. Set each one with `npx wrangler secret put NAME`:
+#   CAPI_TOKEN_BOSTU_JOGOTER_ONTORALE   access token of this book's Pixel (one per book)
+#   ORDER_WEBHOOK                       Google Apps Script web app address
+#   ORDER_KEY                           the same password that is written in google-sheet.gs
+#   TEST_EVENT_CODE                     optional, only while testing in Events Manager
