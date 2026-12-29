@@ -83,9 +83,10 @@ async function runMultiple(all) {
     }
     return false;
   };
-  let shown = 0;
-  for (const slot of slots) { if (queue.length && await fill(slot)) shown++; else slot.hidden = true; }
-  multi.dataset.count = shown; multi.hidden = !shown;
+  const count = (n) => { multi.dataset.count = n; multi.hidden = !n; slots.forEach((s, i) => { s.hidden = i >= n; }); };
+  count(Math.min(slots.length, queue.length)); // the row has its final shape before the pictures arrive
+  const filled = await Promise.all(slots.filter((s) => !s.hidden).map(fill));
+  if (filled.includes(false)) { slots.sort((a, b) => Boolean(b.banner) - Boolean(a.banner)); multi.append(...slots); count(filled.filter(Boolean).length); }
   let i = 0;
   if (queue.length) every(4500, multi, () => fill(slots[i++ % slots.length]));
 }
@@ -139,11 +140,11 @@ clearTimeout(slow);
 
 const format = (name) => { document.documentElement.dataset.format = name; multi.hidden = name === 'single'; single.hidden = name !== 'single'; };
 format(wanted === 'single' && big.length ? 'single' : 'multiple');
+ready();
 if (single.hidden || !(await runSingle(big))) { // no single banner, or every file was broken
   format('multiple');
   await runMultiple(banners(list, 'multiple'));
 }
-ready();
 
 // the other books, straight from their folders; demo books only with ?demo
 const others = (list.books || []).filter((b) => b !== 'bostu-jogoter-ontorale' && b.startsWith('demo-') === demo);

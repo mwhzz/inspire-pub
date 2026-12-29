@@ -9,7 +9,7 @@ main { display: flex; flex-direction: column; }
 
 /* ---------- hero, both formats */
 .hero { opacity: 0; }
-.hero.ready { opacity: 1; transition: opacity .9s; }
+.hero.ready { opacity: 1; transition: opacity .4s; }
 .banner { display: block; position: absolute; inset: 0; }
 .banner img { width: 100%; height: 100%; object-fit: cover; }
 .banner.in { animation: arrive 1.3s cubic-bezier(.3, 0, .2, 1); }
